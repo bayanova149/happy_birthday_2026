@@ -31,6 +31,7 @@
         body {
             min-width: 320px;
             min-height: 100vh;
+            overflow-x: clip;
             margin: 0;
             padding: 0 18px 64px;
             background: #370204;
@@ -168,18 +169,34 @@
         }
 
         .paper-name {
+            position: relative;
             display: inline-block;
             margin-top: 2px;
             font-family: "Allura", "Segoe Script", "Brush Script MT", cursive;
             font-size: 1.08em;
         }
 
+        .paper-name .invitation-sticker-kiss {
+            top: 0;
+            right: -31px;
+            width: clamp(18px, 5.5vw, 30px);
+            transform: rotate(12deg);
+        }
+
         .age-lockup {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 2px;
             color: #5a1115;
+        }
+
+        .age-lockup .invitation-sticker-cards {
+            top: -12px;
+            right: clamp(-150px, -30.5vw, -92px);
+            width: clamp(32px, 9vw, 54px);
+            transform: rotate(0deg);
         }
 
         .paper-age {
@@ -220,10 +237,18 @@
         }
 
         .mini-calendar {
+            position: relative;
             width: min(100%, 300px);
             margin: 30px auto 0;
             color: #5a1115;
             text-align: center;
+        }
+
+        .mini-calendar .invitation-sticker-coupe {
+            top: 62%;
+            left: -13%;
+            width: clamp(22px, 6vw, 34px);
+            transform: rotate(-5deg);
         }
 
         .calendar-month {
@@ -274,7 +299,6 @@
             transform: scale(1.06);
         }
 
-<<<<<<< HEAD
         .time-section {
             width: min(100%, 520px);
             margin: 32px auto 0;
@@ -418,8 +442,6 @@
             text-transform: uppercase;
         }
 
-=======
->>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
         .map-section {
             width: min(100%, 520px);
             margin: 42px auto 0;
@@ -476,6 +498,7 @@
             align-items: center;
             justify-content: center;
             margin-top: 15px;
+            margin-left: 10px;
             padding: 10px 15px;
             border: 1px solid #5b1519;
             border-radius: 2px;
@@ -493,6 +516,87 @@
             color: #5b1519;
         }
 
+        .site-sticker {
+            position: absolute;
+            z-index: 4;
+            display: block;
+            height: auto;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 7px 12px rgb(0 0 0 / 42%)) drop-shadow(0 0 8px rgb(214 170 160 / 14%));
+            animation: sticker-appear .7s ease-out both;
+        }
+
+        .clock-stage {
+            position: relative;
+            width: min(100%, 410px);
+            margin: 18px auto 0;
+            padding-bottom: 16px;
+        }
+
+        .clock-stage .antique-clock {
+            width: min(100%, 320px);
+            margin: 0 auto;
+        }
+
+        .map-section {
+            position: relative;
+        }
+
+        .map-section .map-sticker-dice {
+            top: -55px;
+            left: -22px;
+            width: clamp(44px, 12vw, 76px);
+            transform: rotate(-13deg);
+        }
+
+        .map-section .map-sticker-disco {
+            top: -62px;
+            right: -10px;
+            width: clamp(86px, 20vw, 128px);
+            transform: rotate(5deg);
+        }
+
+        .map-section .map-sticker-lipstick {
+            bottom: -26px;
+            left: -19px;
+            width: clamp(40px, 9vw, 58px);
+            transform: rotate(-8deg);
+        }
+
+        @keyframes sticker-appear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 520px) {
+            .map-section .map-sticker-dice {
+                top: -34px;
+                left: -10px;
+                width: 46px;
+            }
+
+            .map-section .map-sticker-disco {
+                top: -54px;
+                right: -6px;
+                width: 88px;
+            }
+
+            .map-section .map-sticker-lipstick {
+                left: -12px;
+                width: 42px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .site-sticker { animation: none; }
+        }
+
+        .map-section .map-sticker-kiss {
+            bottom: 36px;
+            left: 9px;
+            width: clamp(28px, 7vw, 38px);
+            transform: rotate(-13deg);
+        }
         .eyebrow {
             margin: 0 0 12px;
             color: #d6aaa0;
@@ -634,13 +738,10 @@
                 font-size: 12px;
             }
 
-<<<<<<< HEAD
             .time-section {
                 margin-top: 26px;
             }
 
-=======
->>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
             .map-link {
                 margin-top: 8px;
                 padding: 7px 10px;
@@ -664,13 +765,10 @@
                 transform: none;
             }
 
-<<<<<<< HEAD
             .clock-hand {
                 animation: none !important;
             }
 
-=======
->>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
             .wax-glint::before {
                 animation: none !important;
             }
@@ -692,13 +790,15 @@
             <span class="wax-glint" aria-hidden="true"></span>
             <span class="ring-glint" aria-hidden="true"></span>
             <div class="paper-copy">
-                <p class="paper-kicker">Birthday Party<br><span class="paper-name">Aidana</span></p>
+                <p class="paper-kicker">Birthday Party<br><span class="paper-name">Aidana<img class="site-sticker invitation-sticker-kiss" src="9.png" alt="" aria-hidden="true" decoding="async"></span></p>
                 <div class="age-lockup" aria-label="21st birthday">
                     <h1 class="paper-age">21</h1>
                     <span class="age-suffix"><span class="age-ordinal">ST</span><span
                             class="age-word">BIRTHDAY</span></span>
+                    <img class="site-sticker invitation-sticker-cards" src="6.png" alt="" aria-hidden="true" decoding="async">
                 </div>
                 <div class="mini-calendar" aria-label="Календарь на декабрь 2026 года">
+                    <img class="site-sticker invitation-sticker-coupe" src="3.png" alt="" aria-hidden="true" decoding="async">
                     <p class="calendar-month">December</p>
                     <p class="calendar-year">2 0 2 6</p>
                     <div class="calendar-grid" aria-hidden="true">
@@ -728,31 +828,34 @@
                 </div>
             </div>
         </div>
-<<<<<<< HEAD
         <section class="time-section" aria-labelledby="time-title">
             <p class="eyebrow">Время встречи</p>
             <h2 class="time-heading" id="time-title">Начало мероприятия</h2>
             <time class="event-time" datetime="2026-12-11T18:00:00+05:00">в 18:00</time>
-            <div class="antique-clock" role="img" aria-label="Часы показывают текущее время в Караганде">
-                <img src="clock-face.png" alt="">
-                <span class="clock-hand clock-hand-hour" aria-hidden="true"></span>
-                <span class="clock-hand clock-hand-minute" aria-hidden="true"></span>
-                <span class="clock-hand clock-hand-second" aria-hidden="true"></span>
-                <span class="clock-center" aria-hidden="true"></span>
+            <div class="clock-stage">
+                <div class="antique-clock" role="img" aria-label="Часы показывают текущее время в Караганде">
+                    <img src="clock-face.png" alt="">
+                    <span class="clock-hand clock-hand-hour" aria-hidden="true"></span>
+                    <span class="clock-hand clock-hand-minute" aria-hidden="true"></span>
+                    <span class="clock-hand clock-hand-second" aria-hidden="true"></span>
+                    <span class="clock-center" aria-hidden="true"></span>
+                </div>
             </div>
             <div class="countdown" role="timer" aria-label="Обратный отсчёт до начала мероприятия">
                 <p class="countdown-label" id="countdown-label">До начала осталось</p>
                 <div class="countdown-grid">
-                    <div class="countdown-unit"><span class="countdown-value" id="countdown-days">--</span><small>дней</small></div>
+                    <div class="countdown-unit"><span class="countdown-value" id="countdown-days">--</span><small>дней по календарю</small></div>
                     <div class="countdown-unit"><span class="countdown-value" id="countdown-hours">--</span><small>часов</small></div>
                     <div class="countdown-unit"><span class="countdown-value" id="countdown-minutes">--</span><small>минут</small></div>
                     <div class="countdown-unit"><span class="countdown-value" id="countdown-seconds">--</span><small>секунд</small></div>
                 </div>
             </div>
         </section>
-=======
->>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
         <section class="map-section" aria-labelledby="map-title">
+            <img class="site-sticker map-sticker-dice" src="1.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="site-sticker map-sticker-disco" src="2.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="site-sticker map-sticker-lipstick" src="5.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="site-sticker map-sticker-kiss" src="9.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <p class="eyebrow">Карта</p>
             <h2 class="map-heading" id="map-title">Место встречи</h2>
             <p class="map-address">Сатыбалдина, 9 · подъезд 5 · квартира 59</p>
@@ -766,7 +869,6 @@
                 target="_blank" rel="noopener noreferrer">Открыть маршрут в Яндекс Картах ↗</a>
         </section>
     </main>
-<<<<<<< HEAD
     <script>
         const eventTime = new Date("2026-12-11T18:00:00+05:00").getTime();
         const karagandaTime = new Intl.DateTimeFormat("en-GB", {
@@ -775,6 +877,12 @@
             minute: "2-digit",
             second: "2-digit",
             hourCycle: "h23"
+        });
+        const karagandaDate = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Almaty",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
         });
 
         const hourHand = document.querySelector(".clock-hand-hour");
@@ -788,6 +896,7 @@
         const millisecondsPerDay = 24 * 60 * 60 * 1000;
         const millisecondsPerHour = 60 * 60 * 1000;
         const millisecondsPerMinute = 60 * 1000;
+        const eventDateAtMidnight = Date.UTC(2026, 11, 11);
 
         function updateClockAndCountdown() {
             const now = new Date();
@@ -803,7 +912,15 @@
             secondHand.style.transform = `rotate(${seconds * 6}deg)`;
 
             const remaining = Math.max(0, eventTime - now.getTime());
-            const days = Math.floor(remaining / millisecondsPerDay);
+            const dateParts = Object.fromEntries(
+                karagandaDate.formatToParts(now).map(({ type, value }) => [type, value])
+            );
+            const todayAtMidnight = Date.UTC(
+                Number(dateParts.year),
+                Number(dateParts.month) - 1,
+                Number(dateParts.day)
+            );
+            const days = Math.max(0, Math.round((eventDateAtMidnight - todayAtMidnight) / millisecondsPerDay));
             const hoursLeft = Math.floor((remaining % millisecondsPerDay) / millisecondsPerHour);
             const minutesLeft = Math.floor((remaining % millisecondsPerHour) / millisecondsPerMinute);
             const secondsLeft = Math.floor((remaining % millisecondsPerMinute) / 1000);
@@ -820,9 +937,8 @@
 
         updateClockAndCountdown();
         window.setInterval(updateClockAndCountdown, 1000);
+
     </script>
-=======
->>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
 </body>
 
 </html>
