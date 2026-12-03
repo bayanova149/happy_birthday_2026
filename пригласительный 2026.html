@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3b0004">
+    <title>Приглашение на день рождения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: #370204;
+            color: #f7eee7;
+            font-synthesis: none;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0 18px 64px;
+            background: #370204;
+        }
+
+        .page {
+            width: min(100%, 640px);
+            margin: 0 auto;
+        }
+
+        .invitation-frame {
+            position: relative;
+            width: 100%;
+        }
+
+        .invitation-art {
+            display: block;
+            width: 100%;
+            height: auto;
+            transform-origin: center top;
+            animation: invitation-reveal 1.2s ease-out both;
+        }
+
+        .wax-glint {
+            position: absolute;
+            z-index: 1;
+            top: 13%;
+            left: 42.5%;
+            width: 15%;
+            height: 12%;
+            overflow: hidden;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .wax-glint::before {
+            position: absolute;
+            top: -18%;
+            left: -55%;
+            width: 42%;
+            height: 136%;
+            background: linear-gradient(90deg, transparent, rgb(255 239 216 / 66%), transparent);
+            content: "";
+            filter: blur(3px);
+            opacity: 0;
+            transform: rotate(24deg);
+            animation: seal-shine 7s ease-in-out 1.4s infinite;
+        }
+
+        .ring-glint {
+            position: absolute;
+            z-index: 2;
+            top: 74.5%;
+            left: 50.5%;
+            width: 7%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 0 5%, rgb(255 248 224 / 75%) 8%, transparent 43%);
+            filter: drop-shadow(0 0 5px rgb(255 245 212 / 90%));
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(.45);
+            animation: ring-flash 5.4s ease-in-out 2s infinite;
+        }
+
+        .ring-glint::before,
+        .ring-glint::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            background: linear-gradient(transparent, rgb(255 255 255 / 85%), transparent);
+            content: "";
+        }
+
+        .ring-glint::before {
+            width: 1px;
+            height: 100%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ring-glint::after {
+            width: 100%;
+            height: 1px;
+            transform: translate(-50%, -50%) rotate(28deg);
+        }
+
+        .paper-copy {
+            position: absolute;
+            top: 26%;
+            bottom: 34%;
+            left: 19%;
+            width: 62%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 7px;
+            color: #5a1010;
+            text-align: center;
+        }
+
+        .paper-copy>* {
+            opacity: 0;
+            transform: translateY(9px);
+            animation: text-reveal .75s cubic-bezier(.2, .7, .2, 1) forwards;
+        }
+
+        .paper-copy> :nth-child(1) {
+            animation-delay: .45s;
+        }
+
+        .paper-copy> :nth-child(2) {
+            animation-delay: .62s;
+        }
+
+        .paper-copy> :nth-child(3) {
+            animation-delay: .8s;
+        }
+
+        .paper-copy> :nth-child(4) {
+            animation-delay: .98s;
+        }
+
+        .paper-copy> :nth-child(5) {
+            animation-delay: 1.16s;
+        }
+
+        .paper-kicker {
+            margin: 0;
+            font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+            font-size: clamp(28px, 4vw, 38px);
+            font-style: normal;
+            letter-spacing: 0;
+            line-height: 1;
+        }
+
+        .paper-name {
+            display: inline-block;
+            margin-top: 2px;
+            font-family: "Allura", "Segoe Script", "Brush Script MT", cursive;
+            font-size: 1.08em;
+        }
+
+        .age-lockup {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            color: #5a1115;
+        }
+
+        .paper-age {
+            margin: 0;
+            font-family: "Cormorant Garamond", "Bodoni MT", Didot, Georgia, serif;
+            font-size: clamp(90px, 16vw, 110px);
+            font-weight: 600;
+            line-height: .72;
+        }
+
+        .age-suffix {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-left: 3px;
+            transform: translateY(-9px);
+        }
+
+        .age-ordinal {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(18px, 3vw, 24px);
+            font-weight: 500;
+            line-height: .8;
+        }
+
+        .age-word {
+            margin-top: 4px;
+            font-size: clamp(7px, 1vw, 9px);
+            letter-spacing: .13em;
+        }
+
+        .paper-invite {
+            max-width: 100%;
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(11px, 2.6vw, 18px);
+            line-height: 1.4;
+        }
+
+        .mini-calendar {
+            width: min(100%, 300px);
+            margin: 30px auto 0;
+            color: #5a1115;
+            text-align: center;
+        }
+
+        .calendar-month {
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(25px, 4.4vw, 30px);
+            font-style: italic;
+            font-weight: 400;
+            line-height: .9;
+        }
+
+        .calendar-year {
+            margin: 4px 0 8px;
+            font-size: clamp(8px, 1.5vw, 10px);
+            letter-spacing: .35em;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            align-items: center;
+            justify-items: center;
+            row-gap: 2px;
+        }
+
+        .calendar-weekday {
+            color: #765b55;
+            font-size: clamp(8px, 1.4vw, 10px);
+            font-weight: 600;
+        }
+
+        .calendar-day {
+            display: grid;
+            width: clamp(21px, 3.6vw, 26px);
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(13px, 2.2vw, 16px);
+            line-height: 1;
+        }
+
+        .calendar-day.is-event {
+            border: 1.5px solid #71151b;
+            color: #71151b;
+            font-weight: 600;
+            transform: scale(1.06);
+        }
+
+<<<<<<< HEAD
+        .time-section {
+            width: min(100%, 520px);
+            margin: 32px auto 0;
+            padding: clamp(20px, 4vw, 30px);
+            color: #f7eee7;
+            text-align: center;
+        }
+
+        .time-section .eyebrow {
+            margin: 0 0 7px;
+            color: #d6aaa0;
+        }
+
+        .time-heading {
+            margin: 0;
+            color: #f7eee7;
+            font-family: "Cormorant Garamond", "Bodoni MT", Georgia, serif;
+            font-size: clamp(30px, 5.5vw, 38px);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .antique-clock {
+            position: relative;
+            width: min(100%, 320px);
+            aspect-ratio: 1;
+            margin: 18px auto 0;
+            overflow: hidden;
+            border: 2px solid #71151b;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: 0 10px 28px rgb(55 25 15 / 22%);
+        }
+
+        .antique-clock img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .clock-hand {
+            position: absolute;
+            z-index: 1;
+            bottom: 50%;
+            left: 50%;
+            display: block;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #160e0b, #514032 48%, #160e0b);
+            box-shadow: 0 1px 3px rgb(20 12 8 / 55%);
+            transform-origin: 50% 100%;
+        }
+
+        .clock-hand-hour {
+            width: 3%;
+            height: 22%;
+            margin-left: -1.5%;
+        }
+
+        .clock-hand-minute {
+            width: 1.8%;
+            height: 34%;
+            margin-left: -.9%;
+        }
+
+        .clock-hand-second {
+            z-index: 2;
+            width: .7%;
+            height: 39%;
+            margin-left: -.35%;
+            background: #8b2026;
+            box-shadow: 0 0 2px rgb(20 12 8 / 60%);
+            transition: transform .8s linear;
+        }
+
+        .clock-center {
+            position: absolute;
+            z-index: 3;
+            top: 50%;
+            left: 50%;
+            width: 6.5%;
+            aspect-ratio: 1;
+            border: 2px solid #38251c;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #f7e4bd, #8e5a20 68%, #351a0d);
+            box-shadow: 0 1px 4px rgb(20 12 8 / 65%);
+            transform: translate(-50%, -50%);
+        }
+
+        .event-time {
+            display: block;
+            margin-top: 6px;
+            color: #f0d3bf;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(26px, 5vw, 34px);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .08em;
+            line-height: 1;
+        }
+
+        .countdown {
+            width: min(100%, 320px);
+            margin: 18px auto 0;
+        }
+
+        .countdown-label {
+            margin: 0 0 8px;
+            color: #d6aaa0;
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .countdown-unit {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 7px 3px;
+            border: 1px solid #9b7560;
+            background: rgb(55 2 4 / 72%);
+        }
+
+        .countdown-value {
+            color: #f7eee7;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(20px, 5vw, 27px);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .countdown-unit small {
+            color: #d6aaa0;
+            font-size: 8px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+=======
+>>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
+        .map-section {
+            width: min(100%, 520px);
+            margin: 42px auto 0;
+            padding: clamp(20px, 4vw, 30px);
+            border: 1px solid #c5a98d;
+            background: linear-gradient(145deg, #f5eee4, #e9dfd1);
+            box-shadow: 0 20px 54px rgb(10 0 1 / 35%);
+            color: #451014;
+        }
+
+        .map-section .eyebrow {
+            margin: 0 0 7px;
+            color: #85524a;
+        }
+
+        .map-heading {
+            margin: 0 0 7px;
+            color: #451014;
+            font-family: "Cormorant Garamond", "Bodoni MT", Georgia, serif;
+            font-size: clamp(30px, 5.5vw, 38px);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .map-address {
+            margin: 0 0 17px;
+            color: #64524b;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 17px;
+            line-height: 1.35;
+        }
+
+        .map-frame {
+            position: relative;
+            width: 100%;
+            height: clamp(220px, 43vw, 280px);
+            overflow: hidden;
+            border: 1px solid #bba68d;
+            border-radius: 3px;
+            background: #eee9e1;
+            box-shadow: 0 8px 22px rgb(55 35 25 / 18%);
+        }
+
+        .map-frame iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: inherit;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: 1px solid #5b1519;
+            border-radius: 2px;
+            background: #5b1519;
+            color: #f8efe6;
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .map-link:hover {
+            background: transparent;
+            color: #5b1519;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: #d6aaa0;
+            font-size: 10px;
+            letter-spacing: .23em;
+            text-transform: uppercase;
+        }
+
+        @keyframes invitation-reveal {
+            from {
+                opacity: .35;
+                transform: scale(1.015);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes text-reveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes seal-shine {
+
+            0%,
+            12% {
+                left: -55%;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: .85;
+            }
+
+            38% {
+                left: 115%;
+                opacity: 0;
+            }
+
+            100% {
+                left: 115%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes ring-flash {
+
+            0%,
+            52%,
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(.45);
+            }
+
+            57% {
+                opacity: .9;
+                transform: translate(-50%, -50%) scale(1.15);
+            }
+
+            61% {
+                opacity: .2;
+                transform: translate(-50%, -50%) scale(.8);
+            }
+
+            65% {
+                opacity: .75;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            72% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(.6);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding-inline: 0;
+            }
+
+            .invitation-art {
+                width: 100%;
+            }
+
+            .map-frame {
+                height: clamp(210px, 55vw, 260px);
+            }
+
+            .paper-copy {
+                top: 26%;
+                bottom: 34%;
+                gap: 5px;
+            }
+
+            .paper-kicker {
+                font-size: clamp(24px, 8vw, 30px);
+            }
+
+            .paper-age {
+                font-size: clamp(72px, 17vw, 84px);
+            }
+
+            .age-ordinal {
+                font-size: 16px;
+            }
+
+            .age-word {
+                font-size: 7px;
+            }
+
+            .mini-calendar {
+                width: 100%;
+            }
+
+            .calendar-month {
+                font-size: clamp(22px, 6.5vw, 28px);
+            }
+
+            .calendar-year {
+                margin: 2px 0 4px;
+                font-size: 7px;
+            }
+
+            .calendar-grid {
+                row-gap: 0;
+            }
+
+            .calendar-weekday {
+                font-size: 8px;
+            }
+
+            .calendar-day {
+                width: clamp(19px, 5vw, 22px);
+                font-size: 12px;
+            }
+
+<<<<<<< HEAD
+            .time-section {
+                margin-top: 26px;
+            }
+
+=======
+>>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
+            .map-link {
+                margin-top: 8px;
+                padding: 7px 10px;
+                font-size: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+
+            .invitation-art,
+            .paper-copy>* {
+                animation: none !important;
+                opacity: 1;
+                transform: none;
+            }
+
+<<<<<<< HEAD
+            .clock-hand {
+                animation: none !important;
+            }
+
+=======
+>>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
+            .wax-glint::before {
+                animation: none !important;
+            }
+
+            .ring-glint {
+                animation: none !important;
+                opacity: .45;
+                transform: translate(-50%, -50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <div class="invitation-frame">
+            <img class="invitation-art" src="приглашение-печать-A.png"
+                alt="Рука в чёрной перчатке держит приглашение на бордовом фоне">
+            <span class="wax-glint" aria-hidden="true"></span>
+            <span class="ring-glint" aria-hidden="true"></span>
+            <div class="paper-copy">
+                <p class="paper-kicker">Birthday Party<br><span class="paper-name">Aidana</span></p>
+                <div class="age-lockup" aria-label="21st birthday">
+                    <h1 class="paper-age">21</h1>
+                    <span class="age-suffix"><span class="age-ordinal">ST</span><span
+                            class="age-word">BIRTHDAY</span></span>
+                </div>
+                <div class="mini-calendar" aria-label="Календарь на декабрь 2026 года">
+                    <p class="calendar-month">December</p>
+                    <p class="calendar-year">2 0 2 6</p>
+                    <div class="calendar-grid" aria-hidden="true">
+                        <span class="calendar-weekday">ПН</span><span class="calendar-weekday">ВТ</span><span
+                            class="calendar-weekday">СР</span><span class="calendar-weekday">ЧТ</span><span
+                            class="calendar-weekday">ПТ</span><span class="calendar-weekday">СБ</span><span
+                            class="calendar-weekday">ВС</span>
+                        <span></span><span class="calendar-day">1</span><span class="calendar-day">2</span><span
+                            class="calendar-day">3</span><span class="calendar-day">4</span><span
+                            class="calendar-day">5</span><span class="calendar-day">6</span>
+                        <span class="calendar-day">7</span><span class="calendar-day">8</span><span
+                            class="calendar-day">9</span><span class="calendar-day">10</span><span
+                            class="calendar-day is-event">11</span><span class="calendar-day">12</span><span
+                            class="calendar-day">13</span>
+                        <span class="calendar-day">14</span><span class="calendar-day">15</span><span
+                            class="calendar-day">16</span><span class="calendar-day">17</span><span
+                            class="calendar-day">18</span><span class="calendar-day">19</span><span
+                            class="calendar-day">20</span>
+                        <span class="calendar-day">21</span><span class="calendar-day">22</span><span
+                            class="calendar-day">23</span><span class="calendar-day">24</span><span
+                            class="calendar-day">25</span><span class="calendar-day">26</span><span
+                            class="calendar-day">27</span>
+                        <span class="calendar-day">28</span><span class="calendar-day">29</span><span
+                            class="calendar-day">30</span><span
+                            class="calendar-day">31</span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+<<<<<<< HEAD
+        <section class="time-section" aria-labelledby="time-title">
+            <p class="eyebrow">Время встречи</p>
+            <h2 class="time-heading" id="time-title">Начало мероприятия</h2>
+            <time class="event-time" datetime="2026-12-11T18:00:00+05:00">в 18:00</time>
+            <div class="antique-clock" role="img" aria-label="Часы показывают текущее время в Караганде">
+                <img src="clock-face.png" alt="">
+                <span class="clock-hand clock-hand-hour" aria-hidden="true"></span>
+                <span class="clock-hand clock-hand-minute" aria-hidden="true"></span>
+                <span class="clock-hand clock-hand-second" aria-hidden="true"></span>
+                <span class="clock-center" aria-hidden="true"></span>
+            </div>
+            <div class="countdown" role="timer" aria-label="Обратный отсчёт до начала мероприятия">
+                <p class="countdown-label" id="countdown-label">До начала осталось</p>
+                <div class="countdown-grid">
+                    <div class="countdown-unit"><span class="countdown-value" id="countdown-days">--</span><small>дней</small></div>
+                    <div class="countdown-unit"><span class="countdown-value" id="countdown-hours">--</span><small>часов</small></div>
+                    <div class="countdown-unit"><span class="countdown-value" id="countdown-minutes">--</span><small>минут</small></div>
+                    <div class="countdown-unit"><span class="countdown-value" id="countdown-seconds">--</span><small>секунд</small></div>
+                </div>
+            </div>
+        </section>
+=======
+>>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
+        <section class="map-section" aria-labelledby="map-title">
+            <p class="eyebrow">Карта</p>
+            <h2 class="map-heading" id="map-title">Место встречи</h2>
+            <p class="map-address">Сатыбалдина, 9 · подъезд 5 · квартира 59</p>
+            <div class="map-frame">
+                <iframe title="Яндекс Карты — Сатыбалдина, 9, Караганда"
+                    src="https://yandex.kz/map-widget/v1/?ll=73.146702%2C49.777081&amp;z=16&amp;pt=73.146702%2C49.777081,pm2rdm&amp;lang=ru_RU"
+                    loading="lazy" allowfullscreen></iframe>
+            </div>
+            <a class="map-link"
+                href="https://yandex.kz/maps/?ll=73.146702%2C49.777081&amp;z=16&amp;pt=73.146702%2C49.777081,pm2rdm"
+                target="_blank" rel="noopener noreferrer">Открыть маршрут в Яндекс Картах ↗</a>
+        </section>
+    </main>
+<<<<<<< HEAD
+    <script>
+        const eventTime = new Date("2026-12-11T18:00:00+05:00").getTime();
+        const karagandaTime = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Almaty",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23"
+        });
+
+        const hourHand = document.querySelector(".clock-hand-hour");
+        const minuteHand = document.querySelector(".clock-hand-minute");
+        const secondHand = document.querySelector(".clock-hand-second");
+        const countdownDays = document.querySelector("#countdown-days");
+        const countdownHours = document.querySelector("#countdown-hours");
+        const countdownMinutes = document.querySelector("#countdown-minutes");
+        const countdownSeconds = document.querySelector("#countdown-seconds");
+        const countdownLabel = document.querySelector("#countdown-label");
+        const millisecondsPerDay = 24 * 60 * 60 * 1000;
+        const millisecondsPerHour = 60 * 60 * 1000;
+        const millisecondsPerMinute = 60 * 1000;
+
+        function updateClockAndCountdown() {
+            const now = new Date();
+            const timeParts = Object.fromEntries(
+                karagandaTime.formatToParts(now).map(({ type, value }) => [type, value])
+            );
+            const hours = Number(timeParts.hour);
+            const minutes = Number(timeParts.minute);
+            const seconds = Number(timeParts.second);
+
+            hourHand.style.transform = `rotate(${((hours % 12) + minutes / 60) * 30}deg)`;
+            minuteHand.style.transform = `rotate(${(minutes + seconds / 60) * 6}deg)`;
+            secondHand.style.transform = `rotate(${seconds * 6}deg)`;
+
+            const remaining = Math.max(0, eventTime - now.getTime());
+            const days = Math.floor(remaining / millisecondsPerDay);
+            const hoursLeft = Math.floor((remaining % millisecondsPerDay) / millisecondsPerHour);
+            const minutesLeft = Math.floor((remaining % millisecondsPerHour) / millisecondsPerMinute);
+            const secondsLeft = Math.floor((remaining % millisecondsPerMinute) / 1000);
+
+            countdownDays.textContent = String(days).padStart(2, "0");
+            countdownHours.textContent = String(hoursLeft).padStart(2, "0");
+            countdownMinutes.textContent = String(minutesLeft).padStart(2, "0");
+            countdownSeconds.textContent = String(secondsLeft).padStart(2, "0");
+
+            if (remaining === 0) {
+                countdownLabel.textContent = "Мероприятие началось";
+            }
+        }
+
+        updateClockAndCountdown();
+        window.setInterval(updateClockAndCountdown, 1000);
+    </script>
+=======
+>>>>>>> 21b48be3a424ce40c1eee0930421c6529daed517
+</body>
+
+</html>
